@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Institutional Knowledge AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📘 Institutional Knowledge Intelligence System</h1>
+    <p>Ask official questions. Get verified answers.</p>
+
+    <input type="text" id="question" placeholder="Type your question here..." />
+    <button onclick="askAI()">Ask AI</button>
+
+    <div id="response" class="card hidden">
+        <h3>🧠 Answer</h3>
+        <ul id="answer"></ul>
+        <h4>📄 Source</h4>
+        <p id="source"></p>
+    </div>
+</div>
+
+<script>
+function askAI() {
+    const question = document.getElementById("question").value;
+
+    fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("response").classList.remove("hidden");
+
+        const ansList = document.getElementById("answer");
+        ansList.innerHTML = "";
+        data.answer.forEach(a => {
+            const li = document.createElement("li");
+            li.innerText = a;
+            ansList.appendChild(li);
+        });
+
+        document.getElementById("source").innerText = data.sources.join(", ");
+    });
+}
+</script>
+
+</body>
+</html>
